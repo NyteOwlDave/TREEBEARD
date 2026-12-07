@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Windows-Style TreeView Component
+   ========================================================================== */
+
+.win-tree {
+  --tree-indent: 20px;
+  --tree-row-height: 22px;
+  --tree-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --tree-font-size: 13px;
+  --tree-text-color: #1e1e1e;
+  --tree-line-color: #a0a0a0;
+  --tree-hover-bg: #e5f3ff;
+  --tree-select-bg: #cce8ff;
+  --tree-select-border: #99d1ff;
+  --tree-inactive-bg: #e8e8e8;
+  --tree-inactive-border: #cccccc;
+
+  font-family: var(--tree-font);
+  font-size: var(--tree-font-size);
+  color: var(--tree-text-color);
+  user-select: none;
+  outline: none;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #d0d0d0;
+  overflow: auto;
+}
+
+.win-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.win-tree ul ul {
+  padding-left: var(--tree-indent);
+}
+
+/* Tree Node Item */
+.win-tree-item {
+  position: relative;
+  line-height: var(--tree-row-height);
+}
+
+/* Vertical Connector Line (│) */
+.win-tree ul ul > .win-tree-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--tree-indent) * -0.5);
+  border-left: 1px dotted var(--tree-line-color);
+  pointer-events: none;
+}
+
+/* Stop vertical line halfway down on the last child (└) */
+.win-tree ul ul > .win-tree-item:last-child::before {
+  bottom: auto;
+  height: calc(var(--tree-row-height) / 2);
+}
+
+/* Horizontal Connector Line (─) */
+.win-tree ul ul > .win-tree-item::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--tree-row-height) / 2);
+  left: calc(var(--tree-indent) * -0.5);
+  width: calc(var(--tree-indent) * 0.5);
+  border-top: 1px dotted var(--tree-line-color);
+  pointer-events: none;
+}
+
+/* Row Container (Toggle + Icon + Label) */
+.win-tree-row {
+  display: flex;
+  align-items: center;
+  height: var(--tree-row-height);
+  white-space: nowrap;
+}
+
+/* Classic [+] / [-] Toggle Box */
+.win-tree-toggle {
+  position: relative;
+  z-index: 1; /* Sits cleanly on top of connector lines */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  background: #ffffff;
+  border: 1px solid #787878;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1;
+  color: #333333;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.win-tree-toggle:hover {
+  border-color: #0078d7;
+  color: #0078d7;
+}
+
+/* Leaf Spacer (keeps labels aligned when there is no [+] box) */
+.win-tree-spacer {
+  display: inline-block;
+  width: 11px;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+/* Clickable Label & Icon Wrapper */
+.win-tree-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 5px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.win-tree-content:hover {
+  background-color: var(--tree-hover-bg);
+}
+
+/* Selected State (Unfocused vs Focused Tree) */
+.win-tree-item[aria-selected="true"] > .win-tree-row .win-tree-content {
+  background-color: var(--tree-inactive-bg);
+  border-color: var(--tree-inactive-border);
+}
+
+.win-tree:focus-within .win-tree-item[aria-selected="true"] > .win-tree-row .win-tree-content {
+  background-color: var(--tree-select-bg);
+  border-color: var(--tree-select-border);
+}
+
+/* Collapsed Children */
+.win-tree-item[aria-expanded="false"] > ul {
+  display: none;
+}
+
+/* Default Built-in Icons (Optional fallback if user doesn't supply custom icons) */
+.win-tree-icon {
+  font-size: 14px;
+  line-height: 1;
+}

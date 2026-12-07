@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Windows TreeView Demo</title>
+  <link rel="stylesheet" href="treeview.css" />
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 600px; }
+    .toolbar { margin-bottom: 10px; display: flex; gap: 8px; }
+    #my-tree { height: 320px; width: 100%; }
+    #status { margin-top: 10px; font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button id="btn-expand">Expand All</button>
+    <button id="btn-collapse">Collapse All</button>
+  </div>
+
+  <!-- 1. Drop in a target container -->
+  <div id="my-tree"></div>
+  <div id="status">Selected: None</div>
+
+  <!-- 2. Initialize with your data -->
+  <script type="module">
+    import { WinTree } from './treeview.js';
+
+    const fileSystemData = [
+      {
+        id: 'pc',
+        label: 'This PC',
+        icon: '💻',
+        expanded: true,
+        children: [
+          {
+            id: 'c-drive',
+            label: 'Local Disk (C:)',
+            icon: '💽',
+            expanded: true,
+            children: [
+              {
+                id: 'prog-files',
+                label: 'Program Files',
+                children: [
+                  { id: 'app-1', label: 'MyApp.exe', icon: '⚙️' },
+                  { id: 'readme', label: 'readme.txt' }
+                ]
+              },
+              {
+                id: 'users',
+                label: 'Users',
+                children: [
+                  { id: 'docs', label: 'Documents' },
+                  { id: 'pics', label: 'Pictures' }
+                ]
+              },
+              { id: 'windows', label: 'Windows', children: [{ id: 'sys32', label: 'System32' }] }
+            ]
+          },
+          {
+            id: 'd-drive',
+            label: 'Backup (D:)',
+            icon: '💽',
+            children: [
+              { id: 'archive', label: 'archive_2026.zip', icon: '📦' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const statusEl = document.getElementById('status');
+
+    const tree = new WinTree('#my-tree', {
+      data: fileSystemData,
+      onSelect: (node) => {
+        statusEl.textContent = `Selected: ${node.label} (id: ${node.id})`;
+      }
+    });
+
+    document.getElementById('btn-expand').onclick = () => tree.expandAll();
+    document.getElementById('btn-collapse').onclick = () => tree.collapseAll();
+  </script>
+</body>
+</html>
