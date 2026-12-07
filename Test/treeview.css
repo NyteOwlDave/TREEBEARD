@@ -2,6 +2,12 @@
    Windows-Style TreeView Component
    ========================================================================== */
 
+@import url("./std-theme.css");
+
+ul li {
+	background : transparent !important;
+}
+
 .win-tree {
   --tree-indent: 20px;
   --tree-row-height: 22px;

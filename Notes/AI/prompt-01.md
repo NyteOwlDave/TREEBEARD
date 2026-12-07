@@ -11,3 +11,8 @@
 This "gadget" should be fairly straight forward to drop into
 a web page. In other words, reusability is a high value
 criteria.
+
+# Response
+
+- [Chat Public](https://share.gemini.google/nSYICukwwlGx)
+- [Chat Private](https://gemini.google.com/app/02e4d621ad61d8ca)

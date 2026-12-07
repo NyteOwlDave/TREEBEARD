@@ -1,5 +1,9 @@
 
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
 ### Treebeard Gadget
+
+----------------------------------------------------------------
 
 # Test Menu
 
@@ -19,6 +23,12 @@ HTML protocol.
 
 ----------------------------------------------------------------
 
+# AI Chat
+
+> [Gemini](https://gemini.google.com/app/02e4d621ad61d8ca)
+
+----------------------------------------------------------------
+
 # Test Pages ~ Tower
 
 > [Test #01](http://dave-tower/app/treebeard/Test/tree-test-01.html)
@@ -27,12 +37,28 @@ HTML protocol.
 
 # Text APIs ~ Tower
 
+> [TreeView](http://dave-tower/app/treebeard/Test/treeview.js)
+
 ----------------------------------------------------------------
 
 # Test Themes ~ Tower
+
+> [TreeView](http://dave-tower/app/treebeard/Test/treeview.css)
 
 ----------------------------------------------------------------
 
 # Related Links ~ Tower
 
+> [GitHub](https://github.com/NyteOwlDave/TREEBEARD)
+
 ----------------------------------------------------------------
+
+# Editions
+
+> [Omega](http://dave-tower/app/treebeard/Test/tree-tests.html)
+
+----------------------------------------------------------------
+
+<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+
