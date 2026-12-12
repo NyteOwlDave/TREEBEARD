@@ -4,8 +4,9 @@
 
 @import url("./std-theme.css");
 
-ul li {
-	background : transparent !important;
+ul, ul li {
+	background       : transparent !important;
+	background-color : transparent !important;
 }
 
 .win-tree {
